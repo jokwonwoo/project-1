@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>섬강고등학교 학술제 안내</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px 16px;
+    }
+    .header-inner {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .school-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: -0.2px;
+      margin-bottom: 4px;
+    }
+    header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .event-meta {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .event-meta span {
+      background: var(--bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    /* User bar */
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .user-info strong { color: var(--primary); }
+    .btn-text {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Login Card */
+    .login-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-top: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .login-box h2 { font-size: 18px; margin-bottom: 6px; }
+    .login-box p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      font-family: inherit;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29,78,216,0.1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-outline {
+      background: #fff;
+      color: #374151;
+      border: 1px solid var(--border);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+    .btn-enrolled {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+    .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+
+    .demo-accounts {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .demo-accounts strong { color: var(--text); display: block; margin-bottom: 6px; }
+    .demo-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .demo-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #374151;
+    }
+    .demo-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* Section */
+    .section { display: none; padding-top: 16px; }
+    .section.active { display: block; }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .section-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Search & Filter */
+    .search-bar {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .filter-chip {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #4b5563;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .card.common {
+      background: #f8fafc;
+      border-left: 4px solid #64748b;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge-blue { background: var(--primary-light); color: var(--primary); }
+    .badge-green { background: var(--success-bg); color: var(--success); }
+    .badge-amber { background: var(--warning-bg); color: var(--warning); }
+    .badge-gray { background: #e5e7eb; color: #374151; }
+
+    .time-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .card-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    /* Q&A */
+    .qa-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .qa-session {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .qa-q {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .qa-time {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .qa-a {
+      background: var(--primary-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+    .qa-pending {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 10px;
+      z-index: 100;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 12px;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-icon { font-size: 18px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 18px 18px 0 0;
+      padding: 20px 18px 28px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-header h3 { font-size: 16px; }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="school-badge">2026 · 섬강고등학교 학술제 (프로토타입)</div>
+      <h1>학술제 및 자유선택 강좌 안내</h1>
+      <div class="event-meta">
+        <span>📅 일정 추후 확정</span>
+        <span>📍 본관 각 교실 및 강당</span>
+      </div>
+      <div class="user-bar" id="userBar" style="display:none;">
+        <div class="user-info">
+          <strong id="displayUserName"></strong> (<span id="displayUserId"></span>)
+        </div>
+        <button class="btn-text" onclick="logout()">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 로그인 화면 -->
+    <div id="loginView">
+      <div class="login-box">
+        <h2>학생 로그인</h2>
+        <p>학번(5자리)과 비밀번호를 입력해 내 일정을 확인하세요.<br/>1학년(10101~11030) · 2학년(20101~21030)</p>
+        <div class="error-msg" id="loginError"></div>
+        <div class="form-group">
+          <label for="loginId">학번 (또는 관리자 ID)</label>
+          <input type="text" id="loginId" placeholder="예: 10101" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPw">비밀번호 (초기 비밀번호: 이름)</label>
+          <input type="password" id="loginPw" placeholder="비밀번호 입력" autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary" onclick="handleLogin()">로그인</button>
+
+        <div class="demo-accounts">
+          <strong>체험용 계정 (클릭하면 자동 입력)</strong>
+          <div class="demo-chips">
+            <button class="demo-chip" onclick="fillDemo('10101','홍길동')">1학년 학생 (10101 / 홍길동)</button>
+            <button class="demo-chip" onclick="fillDemo('20515','김민수')">2학년 학생 (20515 / 김민수)</button>
+            <button class="demo-chip" onclick="fillDemo('admin','admin1234')">관리자 (admin / admin1234)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 메인 앱 화면 -->
+    <div id="appView" style="display:none;">
+
+      <!-- 탭 1: 내 일정 -->
+      <section id="tab-schedule" class="section active">
+        <div class="section-title">내 학술제 일정표</div>
+        <div class="section-desc">공통 일정과 내가 담은 강좌·학술제 발표가 시간순으로 표시됩니다.</div>
+        <div id="myScheduleList"></div>
+      </section>
+
+      <!-- 탭 2: 전체 강좌 / 학술제 -->
+      <section id="tab-sessions" class="section">
+        <div class="section-title">전체 강좌 · 학술제 목록</div>
+        <div class="section-desc">관심 있는 강좌를 담아 내 일정표에 추가하고, 탐구보고서를 열람하세요.</div>
+        <input type="text" class="search-bar" id="searchInput" placeholder="팀명, 주제, 분야, 장소 검색..." oninput="renderSessions()" />
+        <div class="filter-row" id="filterRow">
+          <button class="filter-chip active" data-filter="all" onclick="setFilter('all')">전체</button>
+          <button class="filter-chip" data-filter="오전강의" onclick="setFilter('오전강의')">오전 자유선택</button>
+          <button class="filter-chip" data-filter="학술제" onclick="setFilter('학술제')">학술제 발표</button>
+        </div>
+        <div id="sessionList"></div>
+      </section>
+
+      <!-- 탭 3: 질의응답 -->
+      <section id="tab-qa" class="section">
+        <div class="section-title">익명 질의응답 (Q&A)</div>
+        <div class="section-desc">모든 질문은 익명으로 공개됩니다. 강좌를 선택해 질문을 남겨보세요.</div>
+        <div class="form-group">
+          <select id="qaFilterSelect" onchange="renderQA()">
+            <option value="all">전체 강좌·학술제 질문 보기</option>
+          </select>
+        </div>
+        <div id="qaList"></div>
+      </section>
+
+      <!-- 탭 4: 내 정보 / 관리자 -->
+      <section id="tab-profile" class="section">
+        <div class="section-title">내 정보 및 비밀번호 변경</div>
+        <div class="card">
+          <div class="form-group">
+            <label>현재 비밀번호</label>
+            <input type="password" id="curPw" placeholder="현재 비밀번호" />
+          </div>
+          <div class="form-group">
+            <label>새 비밀번호</label>
+            <input type="password" id="newPw" placeholder="새 비밀번호 (4자 이상)" />
+          </div>
+          <button class="btn btn-primary" onclick="changePassword()">비밀번호 변경하기</button>
+        </div>
+
+        <!-- 관리자 전용 패널 -->
+        <div id="adminPanel" style="display:none; margin-top:20px;">
+          <div class="section-title">관리자 도구</div>
+          <div class="section-desc">학생 비밀번호 초기화 및 Q&A 데이터 엑셀(CSV) 내보내기</div>
+          <div class="card">
+            <div class="form-group">
+              <label>학생 비밀번호 초기화 (학번 입력)</label>
+              <input type="text" id="resetTargetId" placeholder="예: 10101" />
+            </div>
+            <div class="form-group">
+              <label>새 비밀번호 (비워두면 학생 이름으로 초기화)</label>
+              <input type="text" id="resetNewPw" placeholder="초기화할 비밀번호" />
+            </div>
+            <button class="btn btn-outline" style="width:100%; margin-bottom:10px;" onclick="adminResetPw()">비밀번호 수정/초기화</button>
+            <button class="btn btn-primary" onclick="exportQACsv()">질의응답(Q&A) 엑셀(CSV) 다운로드</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 하단 네비게이션 -->
+  <nav class="bottom-nav" id="bottomNav" style="display:none;">
+    <button class="nav-btn active" onclick="switchTab('schedule', this)">
+      <span class="nav-icon">📅</span><span>내 일정</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('sessions', this)">
+      <span class="nav-icon">📚</span><span>강좌·학술제</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('qa', this)">
+      <span class="nav-icon">💬</span><span>질의응답</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('profile', this)">
+      <span class="nav-icon">⚙️</span><span>내 정보</span>
+    </button>
+  </nav>
+
+  <!-- 질문 작성 모달 -->
+  <div class="modal-backdrop" id="qaModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="qaModalTitle">익명 질문 남기기</h3>
+        <button class="close-btn" onclick="closeQAModal()">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>질문 내용 (익명으로 모두에게 공개됩니다)</label>
+        <textarea id="qaInput" rows="4" placeholder="발표 내용이나 강좌에 대해 궁금한 점을 자유롭게 적어주세요."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="submitQuestion()">익명 질문 등록</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. 초기 더미 데이터 (추후 구글 시트 API로 실시간 교체 가능)
+    // =========================================================
+    const DEFAULT_USERS = {
+      "10101": { name: "홍길동", pw: "홍길동", role: "student" },
+      "20515": { name: "김민수", pw: "김민수", role: "student" },
+      "admin": { name: "관리자", pw: "admin1234", role: "admin" }
+    };
+
+    const SESSIONS = [
+      {
+        id: "C1", type: "공통", period: "09:00–09:30", order: 1,
+        title: "학술제 개회식 및 안내", speaker: "학생회 · 운영위원회",
+        category: "공통", location: "본관 1층 대강당", reportUrl: ""
+      },
+      {
+        id: "L1", type: "오전강의", period: "1~2교시 (09:40–11:20)", order: 2,
+        title: "생성형 AI 시대, 데이터 리터러시와 진로 탐색", speaker: "외부 초청 강사",
+        category: "공학/AI", location: "1층 지음도서관", reportUrl: "https://example.com/report-L1"
+      },
+      {
+        id: "L2", type: "오전강의", period: "1~2교시 (09:40–11:20)", order: 2,
+        title: "기후 위기와 지속 가능한 도시 생태계", speaker: "환경공학 연구원",
+        category: "자연/환경", location: "3층 1-1 교실", reportUrl: "https://example.com/report-L2"
+      },
+      {
+        id: "C2", type: "공통", period: "12:20–13:20", order: 3,
+        title: "점심시간", speaker: "전교생",
+        category: "공통", location: "급식실", reportUrl: ""
+      },
+      {
+        id: "A1", type: "학술제", period: "5교시 (13:30–14:20)", order: 4,
+        title: "미세플라스틱이 수생식물 광합성에 미치는 영향 탐구", speaker: "생명탐구 1팀",
+        category: "생명과학", location: "3층 과학실 A", reportUrl: "https://example.com/report-A1"
+      },
+      {
+        id: "A2", type: "학술제", period: "5교시 (13:30–14:20)", order: 4,
+        title: "교내 급식 잔반 감소를 위한 딥러닝 기반 메뉴 선호도 예측", speaker: "AI융합 3팀",
+        category: "정보/AI", location: "4층 컴퓨터실", reportUrl: "https://example.com/report-A2"
+      },
+      {
+        id: "A3", type: "학술제", period: "6교시 (14:30–15:20)", order: 5,
+        title: "청소년 SNS 알고리즘 노출이 소비 심리에 미치는 영향", speaker: "사회경제 2팀",
+        category: "인문사회", location: "3층 1-4 교실", reportUrl: "https://example.com/report-A3"
+      },
+      {
+        id: "A4", type: "학술제", period: "6교시 (14:30–15:20)", order: 5,
+        title: "고전 소설 속 인물 서사와 현대 웹소설 클리셰 비교 분석", speaker: "문학비평 4팀",
+        category: "국어/문학", location: "4층 2-5 교실", reportUrl: "https://example.com/report-A4"
+      }
+    ];
+
+    const DEFAULT_QA = [
+      {
+        id: "Q1", sessionId: "A2",
+        question: "잔반 데이터는 며칠 동안 어떻게 측정하셨나요?",
+        createdAt: "2026-12-12 10:15",
+        answer: "2주 동안 급식실 협조를 받아 일별 잔반 무게와 식단표를 매칭해 수집했습니다."
+      },
+      {
+        id: "Q2", sessionId: "L1",
+        question: "비전공자도 AI 관련 진로를 준비할 때 가장 먼저 공부하면 좋은 게 있을까요?",
+        createdAt: "2026-12-12 10:30",
+        answer: ""
+      }
+    ];
+
+    // =========================================================
+    // 2. 상태 관리 (localStorage)
+    // =========================================================
+    let users = JSON.parse(localStorage.getItem("sg_users")) || DEFAULT_USERS;
+    let enrollments = JSON.parse(localStorage.getItem("sg_enrollments")) || { "10101": ["L1", "A2", "A3"] };
+    let qaList = JSON.parse(localStorage.getItem("sg_qa")) || DEFAULT_QA;
+    let currentUser = JSON.parse(sessionStorage.getItem("sg_current_user")) || null;
+    let currentFilter = "all";
+    let activeQASessionId = null;
+
+    function saveState() {
+      localStorage.setItem("sg_users", JSON.stringify(users));
+      localStorage.setItem("sg_enrollments", JSON.stringify(enrollments));
+      localStorage.setItem("sg_qa", JSON.stringify(qaList));
+    }
+
+    // 학번 패턴 검증: 10101~11030, 20101~21030
+    function isValidStudentId(id) {
+      if (id === "admin") return true;
+      return /^[12](0[1-9]|10)(0[1-9]|[12][0-9]|30)$/.test(id);
+    }
+
+    // =========================================================
+    // 3. 로그인 / 로그아웃
+    // =========================================================
+    function fillDemo(id, pw) {
+      document.getElementById("loginId").value = id;
+      document.getElementById("loginPw").value = pw;
+    }
+
+    function handleLogin() {
+      const id = document.getElementById("loginId").value.trim();
+      const pw = document.getElementById("loginPw").value.trim();
+      const err = document.getElementById("loginError");
+      err.style.display = "none";
+
+      if (!isValidStudentId(id)) {
+        err.textContent = "올바른 학번 형식이 아닙니다. (예: 10101~11030, 20101~21030)";
+        err.style.display = "block";
+        return;
+      }
+
+      // 데모 편의를 위해 미등록 학번도 이름(비번) 입력 시 자동 생성
+      if (!users[id]) {
+        if (!pw) {
+          err.textContent = "비밀번호(이름)를 입력해 주세요.";
+          err.style.display = "block";
+          return;
+        }
+        users[id] = { name: pw, pw: pw, role: "student" };
+        saveState();
+      }
+
+      if (users[id].pw !== pw) {
+        err.textContent = "비밀번호가 일치하지 않습니다.";
+        err.style.display = "block";
+        return;
+      }
+
+      currentUser = { id, ...users[id] };
+      sessionStorage.setItem("sg_current_user", JSON.stringify(currentUser));
+      initApp();
+    }
+
+    function logout() {
+      currentUser = null;
+      sessionStorage.removeItem("sg_current_user");
+      document.getElementById("loginView").style.display = "block";
+      document.getElementById("appView").style.display = "none";
+      document.getElementById("userBar").style.display = "none";
+      document.getElementById("bottomNav").style.display = "none";
+    }
+
+    function initApp() {
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("appView").style.display = "block";
+      document.getElementById("userBar").style.display = "flex";
+      document.getElementById("bottomNav").style.display = "flex";
+
+      document.getElementById("displayUserName").textContent = currentUser.name;
+      document.getElementById("displayUserId").textContent = currentUser.id;
+      document.getElementById("adminPanel").style.display = currentUser.role === "admin" ? "block" : "none";
+
+      populateQAFilter();
+      renderMySchedule();
+      renderSessions();
+      renderQA();
+    }
+
+    // =========================================================
+    // 4. 탭 전환 & 렌더링
+    // =========================================================
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    function getMyEnrollments() {
+      return enrollments[currentUser.id] || [];
+    }
+
+    function toggleEnroll(sessionId) {
+      const list = getMyEnrollments();
+      const idx = list.indexOf(sessionId);
+      if (idx > -1) list.splice(idx, 1);
+      else list.push(sessionId);
+      enrollments[currentUser.id] = list;
+      saveState();
+      renderMySchedule();
+      renderSessions();
+    }
+
+    function renderMySchedule() {
+      const myIds = getMyEnrollments();
+      const items = SESSIONS.filter(s => s.type === "공통" || myIds.includes(s.id))
+        .sort((a, b) => a.order - b.order);
+
+      const container = document.getElementById("myScheduleList");
+      if (items.length === 0) {
+        container.innerHTML = `<div class="empty-state">아직 담은 일정이 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(s => {
+        const isCommon = s.type === "공통";
+        const badgeClass = isCommon ? "badge-gray" : (s.type === "오전강의" ? "badge-amber" : "badge-blue");
+        return `
+          <div class="card ${isCommon ? "common" : ""}">
+            <div class="card-top">
+              <span class="badge ${badgeClass}">${s.type}</span>
+              <span class="time-label">${s.period}</span>
+            </div>
+            <h3>${s.title}</h3>
+            <div class="card-meta">📍 ${s.location} · 👤 ${s.speaker}</div>
+            ${!isCommon ? `
+              <div class="card-actions">
+                ${s.reportUrl ? `<a class="btn btn-outline btn-sm" href="${s.reportUrl}" target="_blank">📄 탐구보고서</a>` : ""}
+                <button class="btn btn-outline btn-sm" onclick="openQAModal('${s.id}')">💬 질문하기</button>
+                <button class="btn btn-danger btn-sm" onclick="toggleEnroll('${s.id}')">일정 빼기</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.filter === filter);
+      });
+      renderSessions();
+    }
+
+    function renderSessions() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase();
+      const myIds = getMyEnrollments();
+
+      const filtered = SESSIONS.filter(s => {
+        if (s.type === "공통") return false;
+        if (currentFilter !== "all" && s.type !== currentFilter) return false;
+        const text = `${s.title} ${s.speaker} ${s.category} ${s.location}`.toLowerCase();
+        return text.includes(q);
+      });
+
+      const container = document.getElementById("sessionList");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">검색 결과가 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => {
+        const enrolled = myIds.includes(s.id);
+        const qaCount = qaList.filter(item => item.sessionId === s.id).length;
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span class="badge ${s.type === "오전강의" ? "badge-amber" : "badge-blue"}">${s.type} · ${s.category}</span>
+              <span class="time-label">${s.period}</span>
+            </div>
+            <h3>${s.title}</h3>
+            <div class="card-meta">📍 ${s.location} · 👤 ${s.speaker}</div>
+            <div class="card-actions">
+              <button class="btn btn-sm ${enrolled ? "btn-enrolled" : "btn-outline"}" onclick="toggleEnroll('${s.id}')">
+                ${enrolled ? "✅ 내 일정에 담김" : "+ 내 일정 담기"}
+              </button>
+              ${s.reportUrl ? `<a class="btn btn-outline btn-sm" href="${s.reportUrl}" target="_blank">📄 보고서</a>` : ""}
+              <button class="btn btn-outline btn-sm" onclick="openQAModal('${s.id}')">💬 질문 (${qaCount})</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================
+    // 5. 질의응답 (익명)
+    // =========================================================
+    function populateQAFilter() {
+      const sel = document.getElementById("qaFilterSelect");
+      sel.innerHTML = `<option value="all">전체 강좌·학술제 질문 보기</option>` +
+        SESSIONS.filter(s => s.type !== "공통")
+          .map(s => `<option value="${s.id}">[${s.type}] ${s.title}</option>`).join("");
+    }
+
+    function openQAModal(sessionId) {
+      activeQASessionId = sessionId;
+      const s = SESSIONS.find(x => x.id === sessionId);
+      document.getElementById("qaModalTitle").textContent = `질문: ${s ? s.title : ""}`;
+      document.getElementById("qaInput").value = "";
+      document.getElementById("qaModal").classList.add("open");
+    }
+
+    function closeQAModal() {
+      document.getElementById("qaModal").classList.remove("open");
+    }
+
+    function submitQuestion() {
+      const text = document.getElementById("qaInput").value.trim();
+      if (!text) return alert("질문 내용을 입력해 주세요.");
+      const now = new Date().toLocaleString("ko-KR", { hour12: false });
+      qaList.unshift({
+        id: "Q" + Date.now(),
+        sessionId: activeQASessionId,
+        question: text,
+        createdAt: now,
+        answer: ""
+      });
+      saveState();
+      closeQAModal();
+      renderQA();
+      renderSessions();
+      alert("익명 질문이 등록되었습니다!");
+    }
+
+    function saveAdminAnswer(qaId) {
+      const input = document.getElementById("ans-" + qaId);
+      const item = qaList.find(q => q.id === qaId);
+      if (item && input) {
+        item.answer = input.value.trim();
+        saveState();
+        renderQA();
+      }
+    }
+
+    function renderQA() {
+      const filterId = document.getElementById("qaFilterSelect").value;
+      const list = filterId === "all" ? qaList : qaList.filter(q => q.sessionId === filterId);
+      const container = document.getElementById("qaList");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">등록된 질문이 아직 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const s = SESSIONS.find(x => x.id === q.sessionId);
+        const isAdmin = currentUser && currentUser.role === "admin";
+        return `
+          <div class="qa-item">
+            <div class="qa-session">${s ? `[${s.type}] ${s.title}` : q.sessionId}</div>
+            <div class="qa-q">Q. ${q.question}</div>
+            <div class="qa-time">익명 · ${q.createdAt}</div>
+            ${q.answer
+              ? `<div class="qa-a"><strong>A.</strong> ${q.answer}</div>`
+              : `<div class="qa-pending">답변 대기 중입니다.</div>`
+            }
+            ${isAdmin ? `
+              <div style="margin-top:8px; display:flex; gap:6px;">
+                <input type="text" id="ans-${q.id}" value="${q.answer || ""}" placeholder="관리자 답변 입력" style="flex:1; padding:6px 8px; border:1px solid #d1d5db; border-radius:8px; font-size:13px;" />
+                <button class="btn btn-primary btn-sm" style="width:auto;" onclick="saveAdminAnswer('${q.id}')">저장</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================
+    // 6. 비밀번호 변경 & 관리자 도구
+    // =========================================================
+    function changePassword() {
+      const cur = document.getElementById("curPw").value.trim();
+      const next = document.getElementById("newPw").value.trim();
+      if (users[currentUser.id].pw !== cur) return alert("현재 비밀번호가 일치하지 않습니다.");
+      if (next.length < 4) return alert("새 비밀번호는 4자 이상으로 설정해 주세요.");
+      users[currentUser.id].pw = next;
+      currentUser.pw = next;
+      saveState();
+      sessionStorage.setItem("sg_current_user", JSON.stringify(currentUser));
+      document.getElementById("curPw").value = "";
+      document.getElementById("newPw").value = "";
+      alert("비밀번호가 변경되었습니다.");
+    }
+
+    function adminResetPw() {
+      const targetId = document.getElementById("resetTargetId").value.trim();
+      const newPw = document.getElementById("resetNewPw").value.trim();
+      if (!users[targetId]) return alert("해당 학번 계정을 찾을 수 없습니다.");
+      users[targetId].pw = newPw || users[targetId].name;
+      saveState();
+      alert(`${targetId} 계정의 비밀번호가 '${users[targetId].pw}'(으)로 변경되었습니다.`);
+    }
+
+    function exportQACsv() {
+      let csv = "\uFEFF질문ID,강좌명,질문내용,작성시각,답변내용\n";
+      qaList.forEach(q => {
+        const s = SESSIONS.find(x => x.id === q.sessionId);
+        const title = s ? s.title.replace(/,/g, " ") : q.sessionId;
+        const question = q.question.replace(/,/g, " ").replace(/\n/g, " ");
+        const answer = (q.answer || "").replace(/,/g, " ").replace(/\n/g, " ");
+        csv += `${q.id},${title},${question},${q.createdAt},${answer}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "학술제_질의응답.csv";
+      a.click();
+    }
+
+    if (currentUser) initApp();
+  </script>
+</body>
+</html>
